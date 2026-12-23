@@ -1,0 +1,26 @@
+.stage { height: 100%; padding: clamp(10px, 2vw, 22px); }
+
+.board {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 6px clamp(10px, 1.6vw, 20px) clamp(10px, 1.6vw, 20px);
+  border: 2px solid var(--violet);
+  border-radius: 16px;
+  background:
+    radial-gradient(#ffffff12 1px, transparent 1.4px) 0 0 / 14px 14px,
+    linear-gradient(#2b2a63, #25224f 55%, #2f2a72);
+  box-shadow: 0 0 22px #8b4dff99, inset 0 0 26px #8b4dff40;
+}
+.board.is-dimmed { filter: blur(9px) brightness(0.5); }
+
+.board-header { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+.ticket-count { margin-right: auto; padding: 5px 16px; border-radius: 99px; background: #1b1a44; font-size: 15px; font-weight: 700; white-space: nowrap; }
+
+.ticket-grid { display: grid; flex: 1; place-content: safe center; min-height: 0; padding: 3px; overflow: auto; }
+.ticket { min-height: 0; padding: 0; border-radius: 5%; transition: transform 0.15s; }
+.ticket svg { width: 100%; height: auto; border-radius: 5%; }
+.ticket:active { transform: scale(0.96); }
+@media (hover: hover) {
+  .ticket:not(.is-drawn):hover { transform: translateY(-3px) scale(1.03); }
+}
