@@ -20,6 +20,8 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 500 16px/1.5 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-tap-highlight-color: transparent;
 }
 button, input { font: inherit; color: inherit; }

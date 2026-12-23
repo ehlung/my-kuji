@@ -19,7 +19,7 @@ export function PrizeRow({ prize, index, remaining, removable, onChange, onPhoto
 
   return (
     <div className="prize-row">
-      <b className={`prize-grade grade-${index}`}>{grade}</b>
+      <b className={`prize-grade grade-${index}`}>{grade}<small>상</small></b>
       <label className="photo-input">
         {prize.photo ? <img src={prize.photo} alt="" /> : <span>사진<br />넣기</span>}
         <input
@@ -51,9 +51,10 @@ export function PrizeRow({ prize, index, remaining, removable, onChange, onPhoto
           }}
           onBlur={() => setCountText(null)}
         />
-        <span>{remaining === null ? '장' : `${remaining}장 남음`}</span>
+        <span>장</span>
+        {remaining !== null && <small>{remaining}장 남음</small>}
       </div>
-      {removable && <IconButton icon="minus" label={`${grade}상 삭제`} className="prize-remove" onClick={onRemove} />}
+      {removable && <IconButton icon="trash" label={`${grade}상 삭제`} className="prize-remove" onClick={onRemove} />}
     </div>
   )
 }

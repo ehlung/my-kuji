@@ -84,7 +84,10 @@ export function SettingsPanel({ board, onSave, onReshuffle, onUndo, onClose, not
         </div>
 
         <div className="settings-transfer">
-          <p>컴퓨터에서 설정했다면 파일로 내보낸 뒤, 뽑을 기기에서 가져오세요.</p>
+          <p>
+            <b>다른 기기로 옮기기</b>
+            파일로 내보낸 뒤, 뽑을 기기에서 가져오세요.
+          </p>
           <button type="button" className="button" onClick={() => downloadSettings(settings)}>설정 내보내기</button>
           <label className="button file-button">
             설정 가져오기
@@ -105,22 +108,27 @@ export function SettingsPanel({ board, onSave, onReshuffle, onUndo, onClose, not
           <input value={name} maxLength={12} autoComplete="off" onChange={(event) => setName(event.target.value)} />
         </label>
 
-        {prizes.map((prize, index) => (
-          <PrizeRow
-            key={prize.id}
-            prize={prize}
-            index={index}
-            remaining={changed ? null : remaining[index]!}
-            removable={prizes.length > 1}
-            onChange={(values) => change(prize.id, values)}
-            onPhoto={(file) => void addPhoto(prize.id, file)}
-            onRemove={() => edit((current) => current.filter(({ id }) => id !== prize.id))}
-          />
-        ))}
+        <section className="prize-list" aria-label="상품">
+          {prizes.map((prize, index) => (
+            <PrizeRow
+              key={prize.id}
+              prize={prize}
+              index={index}
+              remaining={changed ? null : remaining[index]!}
+              removable={prizes.length > 1}
+              onChange={(values) => change(prize.id, values)}
+              onPhoto={(file) => void addPhoto(prize.id, file)}
+              onRemove={() => edit((current) => current.filter(({ id }) => id !== prize.id))}
+            />
+          ))}
+          {prizes.length < MAX_PRIZES && (
+            <button type="button" className="button add-prize" onClick={() => edit((current) => [...current, ...toDraft([{ name: '', description: '', count: 1, photo: '' }])])}>+ 상 추가</button>
+          )}
+        </section>
 
         <div className="settings-tools">
-          {prizes.length < MAX_PRIZES && (
-            <button type="button" className="button" onClick={() => edit((current) => [...current, ...toDraft([{ name: '', description: '', count: 1, photo: '' }])])}>상 추가</button>
+          {!changed && (
+            <button type="button" className="button" onClick={() => run('reshuffle')}>{confirming === 'reshuffle' ? '지우고 새로 섞기' : '새로 섞기'}</button>
           )}
           {drawnCount > 0 && <button type="button" className="button" onClick={onUndo}>마지막 뽑기 취소</button>}
           <button
@@ -137,9 +145,6 @@ export function SettingsPanel({ board, onSave, onReshuffle, onUndo, onClose, not
 
         <div className="settings-actions">
           <span role="status">{summary}</span>
-          {!changed && (
-            <button type="button" className="button" onClick={() => run('reshuffle')}>{confirming === 'reshuffle' ? '지우고 새로 섞기' : '새로 섞기'}</button>
-          )}
           <button type="button" className="button is-primary" onClick={() => run('save')}>
             {confirming === 'save' ? '지우고 새 판' : changed ? '저장하고 새로 섞기' : '저장'}
           </button>

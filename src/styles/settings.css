@@ -1,39 +1,83 @@
-.settings { padding: 14px; background: #0e0d1fcc; }
-.settings-panel { width: min(760px, 100%); max-height: 100%; padding: 18px clamp(14px, 3vw, 28px) 0; overflow: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); }
-.settings-title { display: flex; align-items: center; }
-.settings-title h2 { flex: 1; margin: 0; font-size: 24px; font-weight: 900; }
+.settings { padding: 16px; background: #0e0d1fcc; }
+.settings-panel {
+  --gutter: clamp(16px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: min(820px, 100%);
+  max-height: 100%;
+  padding: 20px var(--gutter) 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+}
+.settings-panel > * { flex: none; }
+.settings-title { display: flex; align-items: center; justify-content: space-between; margin-right: -10px; }
+.settings-title h2 { margin: 0; font-size: 24px; font-weight: 900; }
 
-.settings-transfer, .settings-tools, .settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.settings-transfer { margin: 10px 0 18px; padding: 14px 16px; border-radius: 14px; background: #2c2960; }
-.settings-transfer p { flex: 1 1 260px; margin: 0; font-size: 15px; }
+.settings input:not([type='file']) { width: 100%; height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); color: var(--ink); font-size: 16px; }
+
+.settings-transfer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px; padding: 16px 18px; border-radius: 14px; background: #2f2b68; }
+.settings-transfer p { flex: 1 1 300px; margin: 0; color: #d3cef0; font-size: 15px; }
+.settings-transfer b { display: block; color: var(--ink); font-size: 16px; }
 .file-button { position: relative; overflow: hidden; }
-.file-button input, .photo-input input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.file-button input, .photo-input input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .file-button:focus-within, .photo-input:focus-within { outline: 3px solid #fff; }
 
-.settings input:not([type='file']) { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); font-size: 16px; }
-.field { display: block; margin-bottom: 16px; color: var(--dim); font-size: 14px; }
-.field input { color: var(--ink); }
+.field { display: grid; gap: 8px; font-size: 15px; font-weight: 700; }
+.field input { font-weight: 500; }
 
-.prize-row { display: grid; grid-template-columns: 44px 72px minmax(0, 1fr) 84px 44px; gap: 10px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
-.prize-grade { font-size: 30px; font-weight: 900; line-height: 44px; text-align: center; }
+.prize-list { display: grid; gap: 12px; }
+.prize-row {
+  display: grid;
+  grid-template-columns: 52px 96px minmax(0, 1fr) 104px 44px;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 12px 16px 16px;
+  border-radius: 14px;
+  background: #2a2756;
+}
+.prize-grade { font-size: 34px; font-weight: 900; line-height: 1; text-align: center; white-space: nowrap; }
+.prize-grade small { margin-left: 2px; color: var(--ink); font-size: 17px; font-weight: 700; }
 .prize-grade.grade-0 { color: var(--gold); }
 .prize-grade.grade-2 { color: #ff9440; }
-.photo-input { position: relative; display: grid; place-items: center; width: 72px; height: 72px; overflow: hidden; border: 1px dashed var(--outline); border-radius: 10px; color: var(--dim); font-size: 13px; text-align: center; }
+.photo-input { position: relative; display: grid; place-items: center; width: 96px; height: 96px; overflow: hidden; border: 1px dashed var(--outline); border-radius: 12px; background: var(--field); color: var(--dim); font-size: 14px; text-align: center; cursor: pointer; }
 .photo-input img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.prize-texts { display: grid; gap: 6px; }
-.prize-count { color: var(--dim); font-size: 13px; text-align: center; }
-.prize-count input { color: var(--ink); }
+.prize-texts { display: grid; gap: 8px; }
+.prize-count { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; font-weight: 700; }
+/* 아래 글자가 있어도 입력칸이 줄의 가운데에 오도록 흐름에서 뺀다. */
+.prize-count small { position: absolute; top: calc(100% + 4px); left: 0; color: var(--dim); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.prize-remove { color: var(--dim); }
+.add-prize { border-style: dashed; }
 
-.settings-tools { padding: 6px 0 14px; }
-.settings-actions { position: sticky; bottom: 0; padding: 12px 0 16px; border-top: 1px solid var(--line); background: var(--panel); }
-.settings-actions span { flex: 1 1 200px; color: var(--dim); font-size: 15px; }
+.settings-tools { display: flex; flex-wrap: wrap; gap: 10px; }
+.settings-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 14px var(--gutter);
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+}
+.settings-actions span { font-size: 15px; }
 
-@media (max-width: 560px) {
-  .prize-row { grid-template-columns: 32px 60px minmax(0, 1fr) 44px; }
-  .prize-grade { font-size: 24px; }
+@media (max-width: 640px) {
+  .settings { padding: 10px; }
+  .settings-transfer .button { flex: 1; padding-inline: 8px; }
+  .prize-row { grid-template-columns: 42px 72px minmax(0, 1fr) 44px; gap: 20px 12px; padding: 14px; }
+  .photo-input { width: 72px; height: 72px; }
+  .prize-count { grid-row: 1; grid-column: 3; max-width: 112px; }
+  .settings .prize-count input { padding-inline: 10px 4px; }
+  .prize-remove { grid-row: 1; grid-column: 4; margin-right: -8px; }
+  .prize-texts { grid-row: 2; grid-column: 1 / -1; }
+}
+@media (max-width: 370px) {
+  .prize-row { grid-template-columns: 38px 60px minmax(0, 1fr) 44px; column-gap: 8px; }
   .photo-input { width: 60px; height: 60px; }
-  .prize-count { display: flex; grid-column: 3; align-items: center; gap: 10px; }
-  .settings .prize-count input { width: 78px; }
-  .prize-remove { grid-row: 1; grid-column: 4; }
-  .settings-actions span { flex-basis: 100%; }
 }
